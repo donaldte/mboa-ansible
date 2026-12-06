@@ -1,0 +1,4 @@
+- name: appliquer le role 
+  hosts: all 
+  roles: 
+    - durcissement
