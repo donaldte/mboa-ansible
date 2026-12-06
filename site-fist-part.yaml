@@ -1,0 +1,17 @@
+---
+- name: Les machine de Mboa Market
+  hosts: all
+  become: true
+  tasks:
+    - name: Le dossier de mboa market
+      ansible.builtin.file:
+        path: /etc/mboa
+        state: directory
+        mode: "0777"
+    - name: Message d'acceuil
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: |
+          bonjour {{ inventory_hostname }}, cette machine est .......
+          system {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+        mode: "0644"

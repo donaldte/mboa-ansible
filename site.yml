@@ -1,0 +1,26 @@
+---
+- name: Les machine de Mboa Market
+  hosts: all
+  become: true
+  roles:
+    - durcissement
+    - docker
+  tasks:
+    - name: Le dossier de mboa market
+      ansible.builtin.file:
+        path: /etc/mboa
+        state: directory
+        mode: "0777"
+    - name: Message d'acceuil
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: |
+          bonjour {{ inventory_hostname }}, env: {{ env_name }} cette machine est .......
+          system {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+        mode: "0644"
+    - name: Le jeton de l'api
+      ansible.builtin.copy:
+        dest: /etc/mboa/api.env
+        content: "MBOA_JETON={{ mboa_jeton }}\n"
+        mode: "0600"
+      no_log: true
